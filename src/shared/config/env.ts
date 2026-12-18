@@ -11,10 +11,19 @@ const required = (name: string): string => {
   return value;
 };
 
+/** Telegram requires HTTPS for webhooks and web_app buttons. */
+const httpsUrl = (name: string): string => {
+  const value = required(name).replace(/\/+$/, "");
+  if (!value.startsWith("https://")) {
+    throw new Error(`${name} must start with https:// (got "${value}")`);
+  }
+  return value;
+};
+
 /** Read lazily so `next build` does not fail without secrets. */
 export const getServerEnv = (): ServerEnv => ({
   botToken: required("BOT_TOKEN"),
   webhookSecret: required("WEBHOOK_SECRET"),
-  appUrl: required("APP_URL"),
+  appUrl: httpsUrl("APP_URL"),
   initDataMaxAgeSec: Number(process.env.INIT_DATA_MAX_AGE_SEC ?? 86_400),
 });
