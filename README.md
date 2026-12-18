@@ -64,6 +64,11 @@ src/shared     env, Bot API client, initData validation, payments store
 - Stars payments: https://core.telegram.org/bots/payments-stars
 - Bot API: https://core.telegram.org/bots/api
 
+## Need a Mini App built?
+
+I build Telegram Mini Apps with Stars payments end to end: app, bot, payments, deploy.
+Message me on Telegram: [@Yan3vans](https://t.me/Yan3vans)
+
 ## License
 
 MIT
