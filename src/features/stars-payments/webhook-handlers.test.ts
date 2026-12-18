@@ -6,7 +6,7 @@ const query = (overrides: Partial<PreCheckoutQuery> = {}): PreCheckoutQuery => (
   id: "q1",
   from: { id: 42 },
   currency: "XTR",
-  total_amount: 1,
+  total_amount: 50,
   invoice_payload: "42:pro-week",
   ...overrides,
 });

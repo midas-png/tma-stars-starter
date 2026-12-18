@@ -8,7 +8,7 @@ export type Product = {
 
 /** Static catalog. Swap for a DB query in a real app. */
 export const PRODUCTS: readonly Product[] = [
-  { id: "pro-week", title: "Pro, 7 days", description: "Full access for a week", stars: 1 },
+  { id: "pro-week", title: "Pro, 7 days", description: "Full access for a week", stars: 50 },
   { id: "pro-month", title: "Pro, 30 days", description: "Full access for a month", stars: 150 },
 ];
 
