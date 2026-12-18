@@ -23,7 +23,10 @@ export const useBuy = () => {
         headers: { "content-type": "application/json", authorization: `tma ${webApp.initData}` },
         body: JSON.stringify({ productId }),
       });
-      if (!res.ok) throw new Error(`Invoice request failed (${res.status})`);
+      if (!res.ok) {
+        const { error } = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(`Invoice request failed (${res.status})${error ? `: ${error}` : ""}`);
+      }
 
       const { url } = (await res.json()) as { url: string };
       // "paid" here is UX only. Access is granted by the webhook on successful_payment.
