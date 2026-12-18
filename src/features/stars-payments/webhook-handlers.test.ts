@@ -25,6 +25,6 @@ describe("checkPreCheckout", () => {
   });
 
   it("rejects price mismatch", () => {
-    expect(checkPreCheckout(query({ total_amount: 1 }))).not.toBeNull();
+    expect(checkPreCheckout(query({ total_amount: 999 }))).not.toBeNull();
   });
 });
